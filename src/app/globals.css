@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — "Credential"
+
+   The product's one memorable object is a six-character code that a student
+   reads aloud across a booth table. Everything else stays quiet so that object
+   can carry the identity: deep pine ink for structure, a single ochre signal
+   reserved for the code and for favourites, and a technical mono for anything
+   a human has to transcribe.
+   ========================================================================== */
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-canvas: #f5f5f2;
+  --color-surface: #ffffff;
+  --color-sunken: #efefea;
+
+  --color-ink: #0f1418;
+  --color-ink-soft: #3d454d;
+  --color-muted: #6b7480;
+  --color-faint: #9aa2ac;
+
+  --color-line: #e2e2db;
+  --color-line-strong: #cfcfc6;
+
+  --color-brand: #0c3b3d;
+  --color-brand-hover: #0a2e30;
+  --color-brand-soft: #e7efee;
+  --color-brand-line: #c3d6d4;
+
+  --color-signal: #a86a20;
+  --color-signal-soft: #fbf2e4;
+  --color-signal-line: #e8d3ae;
+
+  --color-positive: #1a6f47;
+  --color-positive-soft: #e7f2ec;
+  --color-caution: #8f6a11;
+  --color-caution-soft: #f8f1de;
+  --color-critical: #9d2f27;
+  --color-critical-soft: #f9eae8;
+  --color-info: #285a86;
+  --color-info-soft: #e8eff5;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+
+  --shadow-card: 0 1px 2px rgb(15 20 24 / 0.04);
+  --shadow-raised: 0 4px 16px -4px rgb(15 20 24 / 0.1), 0 1px 2px rgb(15 20 24 / 0.05);
+  --shadow-pop: 0 16px 40px -12px rgb(15 20 24 / 0.22);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv05" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Type roles
+   ========================================================================== */
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@utility display-xl {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+@utility display-lg {
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Signature: the six-cell code field
+
+   Rendered identically as a student's credential and as the recruiter's input,
+   so the same object appears on both sides of the counter.
+   ========================================================================== */
+
+.code-cells {
+  display: flex;
+  gap: 6px;
+}
+
+.code-cell {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    transform 0.14s ease;
+}
+
+.code-cell[data-filled="true"] {
+  border-color: var(--color-signal-line);
+  background: var(--color-signal-soft);
+  color: var(--color-signal);
+}
+
+.code-cell[data-active="true"] {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px var(--color-brand-soft);
+}
+
+/* Ticket edge: a perforation rule, used only on the credential card. */
+.perforation {
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    var(--color-line-strong) 0 6px,
+    transparent 6px 12px
+  );
+  background-size: 12px 1px;
+}
+
+/* ==========================================================================
+   Utility patterns
+   ========================================================================== */
+
+.hairline-grid {
+  background-image:
+    linear-gradient(to right, rgb(15 20 24 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 20 24 / 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.scroll-slim::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-sunken);
+  border-radius: var(--radius-sm);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-toast {
+  animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
